@@ -62,6 +62,23 @@ scripts/with-bench-lock.sh scripts/run_bench.sh   # measurements on the shared b
 
 Measurements on the shared host take a lock so that only one person measures at a time. The remote-benchmark guide (`docs/remote-benchmark.md`) explains the setup; it arrives with the `docs/remote-benchmark` branch.
 
+## Workflow
+
+`main` changes only through pull requests.
+
+1. **Branch** from an up-to-date `main`. Name it `<area>/<short-name>`, for example `kernel/dot-avx2`, `build/cmake` or `docs/proposal`:
+   ```bash
+   git switch main && git pull
+   git switch -c kernel/dot-avx2
+   ```
+2. **Commit** in small steps on the branch, then push it:
+   ```bash
+   git push -u origin kernel/dot-avx2
+   ```
+3. **Open a pull request** into `main`. Claude reviews it automatically ([`claude-code-review.yml`](.github/workflows/claude-code-review.yml)). Mention `@claude` in a comment to ask it something.
+4. **Review.** A teammate reads the PR and comments. Answer each comment with a new commit on the same branch, and the PR updates itself.
+5. **Merge** with **Create a merge commit** or **Rebase and merge**. Avoid squash: it folds everyone's commits into one, and grading counts each member's commits. Delete the branch after merging.
+
 ## Milestones
 
 | Date | Milestone |
