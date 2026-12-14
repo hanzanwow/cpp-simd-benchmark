@@ -20,6 +20,10 @@ x86-64 with AVX2 + FMA, GCC 15, C++23, single thread. NEON, AVX-512 and runtime 
 - `perf` counts user-space events only: `instructions:u`, `cycles:u`.
 - The runner measures one configuration per process; loops over sizes and variants live in `scripts/`.
 
-## Commits
+## Workflow
 
-Grading rewards small, regular commits from every member, starting in week 1.
+`main` changes only through pull requests; the team's steps are in `README.md` under "Workflow".
+
+- Commit on a branch named `<area>/<short-name>` (for example `kernel/dot-avx2`, `build/cmake`). If the current branch is `main`, create one first.
+- Push the branch and open a PR into `main`. Leave approval and merging to the team.
+- Grading rewards small, regular commits from every member, starting in week 1, so keep commits small and keep each member's commits in their own name.
