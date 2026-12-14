@@ -2,8 +2,8 @@
 # Run a command while holding the shared benchmark lock on the bench host, so
 # only one person measures at a time: two runs at once skew both results.
 #
-#   scripts/with-bench-lock.sh make bench
-#   BENCH_LOCK_WAIT=1 scripts/with-bench-lock.sh make bench   # queue instead of giving up
+#   scripts/with-bench-lock.sh scripts/run_bench.sh
+#   BENCH_LOCK_WAIT=1 scripts/with-bench-lock.sh scripts/run_bench.sh   # queue instead of giving up
 #
 # The host owner creates the lock file once; see docs/remote-benchmark.md.
 set -euo pipefail
@@ -24,9 +24,9 @@ if (( $# == 0 )); then
   echo "usage: $0 <command> [args...]" >&2
   exit 2
 fi
-# Already inside a locked run (e.g. `with-bench-lock.sh make bench` where the
-# Makefile calls this script again): taking the lock a second time would
-# conflict with ourselves, so just run the command.
+# Already inside a locked run (a script started under the lock calls this
+# wrapper again): taking the lock a second time would conflict with ourselves,
+# so just run the command.
 if [[ "${BENCH_LOCK_HELD:-}" == "$LOCK" ]]; then
   exec "$@"
 fi

@@ -87,15 +87,20 @@ git remote set-url --push origin git@github.com:hanzanwow/cpp-simd-benchmark.git
 
 ## รัน benchmark
 
-ครอบคำสั่ง benchmark ด้วย `scripts/with-bench-lock.sh` ทุกครั้ง เพื่อไม่ให้มีสองคนวัดพร้อมกัน:
+build และ test ทำนอก lock ได้ แต่ขั้นวัดต้องครอบด้วย `scripts/with-bench-lock.sh` ทุกครั้ง เพื่อไม่ให้มีสองคนวัดพร้อมกัน:
 
 ```sh
 cd ~/cpp-simd-benchmark && git pull
-scripts/with-bench-lock.sh make bench                  # ถ้ามีคนใช้อยู่ จะบอกชื่อแล้วจบทันที
-BENCH_LOCK_WAIT=1 scripts/with-bench-lock.sh make bench # หรือรอคิวจนกว่าจะว่าง
+cmake -B build && cmake --build build   # build (เช็กก่อนว่าไม่มีใครวัดอยู่ ดูหัวข้อมารยาท)
+ctest --test-dir build                  # ตรวจความถูกต้องก่อนวัด
+
+scripts/with-bench-lock.sh scripts/run_bench.sh                    # ถ้ามีคนใช้อยู่ จะบอกชื่อแล้วจบทันที
+BENCH_LOCK_WAIT=1 scripts/with-bench-lock.sh scripts/run_bench.sh  # หรือรอคิวจนกว่าจะว่าง
 ```
 
-- ใช้ `perf` ได้เฉพาะ event ฝั่ง user-space เช่น `perf stat -e instructions:u,cycles:u -- ./bench`
+- lock จะถูกถือไว้ตลอดทั้ง sweep จนกว่า `run_bench.sh` จะจบ
+- บนเครื่องตัวเองรัน `scripts/run_bench.sh` ตรงๆ ได้เลย เพราะไม่มีไฟล์ lock (ตัวเลขจากเครื่องตัวเองใช้ในรายงานไม่ได้)
+- ใช้ `perf` ได้เฉพาะ event ฝั่ง user-space เช่น `perf stat -e instructions:u,cycles:u -- <โปรแกรม>`
 - เช็กว่าตอนนี้ใครใช้เครื่องอยู่: `cat /srv/simd-bench/bench.lock` และ `who`
 
 ## มารยาทในการใช้เครื่องร่วมกัน
