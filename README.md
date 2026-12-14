@@ -60,7 +60,7 @@ ctest --test-dir build                            # correctness tests, no lock n
 scripts/with-bench-lock.sh scripts/run_bench.sh   # measurements on the shared bench host
 ```
 
-Measurements on the shared host take a lock so that only one person measures at a time. The remote-benchmark guide (`docs/remote-benchmark.md`) explains the setup; it arrives with the `docs/remote-benchmark` branch.
+Measurements on the shared host take a lock so that only one person measures at a time. [`docs/remote-benchmark.md`](docs/remote-benchmark.md) explains how members run benchmarks on the shared host over SSH.
 
 ## Workflow
 
