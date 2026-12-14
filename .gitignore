@@ -1,0 +1,13 @@
+# Build output
+build/
+
+# Python
+.venv/
+__pycache__/
+
+# Large local inputs and trial runs
+data/generated/
+results/scratch/
+
+# Personal Claude Code settings
+.claude/settings.local.json
