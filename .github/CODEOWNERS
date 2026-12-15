@@ -1,0 +1,20 @@
+# Who GitHub asks to review a pull request. Mirrors the Team table in README.md.
+# The last matching line wins. GitHub never asks the author of the pull request.
+
+# Shared files: README, CLAUDE.md, proposal, slides, workflows
+*                @hanzanwow @forza2006 @ryuji11120-netizen
+
+# Code and scripts
+/src/            @hanzanwow
+/scripts/        @hanzanwow
+/CMakeLists.txt  @hanzanwow
+
+# Research and data collection
+/docs/research/  @forza2006
+/data/           @forza2006
+/results/        @forza2006
+
+# Tests, data analysis and report
+/tests/          @ryuji11120-netizen
+/analysis/       @ryuji11120-netizen
+/docs/report/    @ryuji11120-netizen

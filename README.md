@@ -22,7 +22,7 @@ We compare them on speedup, instruction count and memory bandwidth, sweeping the
 | ชัยอนันต์ นวลกำแหง | [@forza2006](https://github.com/forza2006) | Research and data collection | `docs/research/`, `data/`, `results/` |
 | ภูเมธ ธนธราวราดล | [@ryuji11120-netizen](https://github.com/ryuji11120-netizen) | Tests, data analysis and report | `tests/`, `analysis/`, `docs/report/` |
 
-The proposal and slides are shared work. This table is the only place that records who is responsible for which folder.
+The proposal and slides are shared work. [`.github/CODEOWNERS`](.github/CODEOWNERS) mirrors this table so that GitHub asks the right person for a review; change both together.
 
 ## Repository layout
 
