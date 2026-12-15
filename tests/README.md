@@ -14,4 +14,4 @@ Rules:
 - `float` outputs are compared with a relative tolerance. FMA contraction and reordering of the sum change the rounding.
 - Include sizes that are not a multiple of the SIMD width (for example 1, 7 and 1001 elements) to exercise the tail loop.
 
-Run with `ctest --test-dir build`. The tests take no lock and run in GitHub Actions.
+Run with `ctest --test-dir build`. The tests check results, not speed, so they run on any x86-64 machine with AVX2 + FMA.

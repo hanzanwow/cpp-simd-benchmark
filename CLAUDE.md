@@ -16,7 +16,7 @@ x86-64 with AVX2 + FMA, GCC 15, C++23, single thread. NEON, AVX-512 and runtime 
 
 ## Measuring
 
-- On the shared bench host, measurements run as `scripts/with-bench-lock.sh scripts/run_bench.sh`. Builds and tests run outside the lock; GitHub Actions has no lock file.
+- Report numbers come only from the benchmark host in `README.md`, measured with `scripts/run_bench.sh`. Other computers, including GitHub Actions, only build and test.
 - `perf` counts user-space events only: `instructions:u`, `cycles:u`.
 - The runner measures one configuration per process; loops over sizes and variants live in `scripts/`.
 
