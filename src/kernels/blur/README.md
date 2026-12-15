@@ -2,8 +2,6 @@
 
 This folder holds the **Image Blur** kernel in all variants: a 3×3 box blur, where each output pixel is the average of its 3×3 neighbourhood.
 
-**Owner:** _TBD (name, GitHub)_
-
 | File (planned) | Purpose |
 |---|---|
 | `blur.hpp` | Declares every variant |

@@ -2,8 +2,6 @@
 
 This folder holds the **Grayscale** kernel in all variants. It converts an RGB image to grayscale with the BT.601 weights `Y = 0.299 R + 0.587 G + 0.114 B`.
 
-**Owner:** _TBD (name, GitHub)_
-
 | File (planned) | Purpose |
 |---|---|
 | `grayscale.hpp` | Declares every variant |

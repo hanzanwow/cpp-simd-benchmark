@@ -15,5 +15,3 @@ Rules:
 - Include sizes that are not a multiple of the SIMD width (for example 1, 7 and 1001 elements) to exercise the tail loop.
 
 Run with `ctest --test-dir build`. The tests take no lock and run in GitHub Actions.
-
-**Owner:** _TBD_

@@ -16,13 +16,13 @@ We compare them on speedup, instruction count and memory bandwidth, sweeping the
 
 ## Team
 
-| Member | GitHub | Kernel | Shared area |
+| Member | GitHub | Role | Folders |
 |---|---|---|---|
-| _TBD_ | | Dot Product, `src/kernels/dot/` | `src/probe/`, `analysis/` |
-| _TBD_ | | Grayscale, `src/kernels/grayscale/` | `src/common/`, `src/main.cpp` |
-| _TBD_ | | Image Blur, `src/kernels/blur/` | `scripts/`, `tests/` |
+| ภัทรดนัย อะมาซึสึมิ | [@hanzanwow](https://github.com/hanzanwow) | Code and scripts | `src/`, `scripts/`, `CMakeLists.txt` |
+| ชัยอนันต์ นวลกำแหง | [@forza2006](https://github.com/forza2006) | Research and data collection | `docs/research/`, `data/`, `results/` |
+| ภูเมธ ธนธราวราดล | [@ryuji11120-netizen](https://github.com/ryuji11120-netizen) | Tests, data analysis and report | `tests/`, `analysis/`, `docs/report/` |
 
-The report and slides are shared work. This split is a proposal until the team agrees on it.
+The proposal and slides are shared work. This table is the only place that records who is responsible for which folder.
 
 ## Repository layout
 
@@ -37,7 +37,7 @@ The report and slides are shared work. This split is a proposal until the team a
 | [`data/`](data/) | How inputs are generated, and small sample images for the demo |
 | [`results/`](results/) | Measured results, one folder per run |
 | [`analysis/`](analysis/) | Plot scripts that turn results into figures |
-| [`docs/`](docs/) | Proposal, report and slides |
+| [`docs/`](docs/) | Research notes, proposal, report and slides |
 
 ## Benchmark host
 

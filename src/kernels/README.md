@@ -1,6 +1,6 @@
 # src/kernels/
 
-This folder holds the three kernels. Each kernel has its own folder and its own owner.
+This folder holds the three kernels. Each kernel has its own folder.
 
 | Folder | Kernel | Data (proposed) |
 |---|---|---|

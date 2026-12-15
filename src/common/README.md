@@ -10,5 +10,3 @@ This folder holds helpers shared by the benchmark runner and the tests.
 | `csv.hpp`, `csv.cpp` | CSV row output |
 
 Kernels take raw pointers and sizes, and do not call these helpers from their hot loops; see the rules in [`../kernels/README.md`](../kernels/README.md).
-
-**Owner:** _TBD_
