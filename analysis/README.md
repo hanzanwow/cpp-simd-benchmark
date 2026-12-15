@@ -19,5 +19,3 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python3 analysis/plot.py results/<run>
 ```
-
-**Owner:** _TBD_

@@ -30,5 +30,3 @@ scripts/with-bench-lock.sh scripts/run_bench.sh   # measure inside the lock
 - Only measurements take the lock. Builds and tests run without it, and GitHub Actions has no lock file.
 - `perf` counts user space only (`:u` events), because the host sets `kernel.perf_event_paranoid=2`.
 - The runner measures one configuration per process (see [`../src/README.md`](../src/README.md)), so these scripts do the looping.
-
-**Owner:** _TBD_

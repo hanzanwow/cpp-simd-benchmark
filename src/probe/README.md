@@ -7,5 +7,3 @@ This folder holds the memory-bandwidth probe. It measures the read bandwidth a s
 | `bandwidth_read.cpp` | Streams through a buffer with AVX2 loads and reports GB/s |
 
 The probe runs through the same runner and scripts as the kernels, so its results land in the same CSV.
-
-**Owner:** _TBD_

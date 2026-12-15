@@ -2,8 +2,6 @@
 
 This folder holds the **Dot Product** kernel, the sum of `a[i] * b[i]` over two `float32` vectors, in all variants.
 
-**Owner:** _TBD (name, GitHub)_
-
 | File (planned) | Purpose |
 |---|---|
 | `dot.hpp` | Declares every variant |

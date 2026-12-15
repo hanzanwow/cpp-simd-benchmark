@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-CPE-202 student project, topic #13. Three kernels (dot product, grayscale, 3×3 box blur), each built as Scalar, Auto-vectorized and AVX2 intrinsics, compared on speedup, instruction count and memory-bandwidth limits. A team of three; each member owns one kernel folder. Every folder's `README.md` states its purpose and planned files: read it before adding files there.
+CPE-202 student project, topic #13. Three kernels (dot product, grayscale, 3×3 box blur), each built as Scalar, Auto-vectorized and AVX2 intrinsics, compared on speedup, instruction count and memory-bandwidth limits. A team of three, split by role (code, research and data collection, tests and analysis); the Team table in `README.md` maps members to folders. Every folder's `README.md` states its purpose and planned files: read it before adding files there.
 
 ## Learning project
 
