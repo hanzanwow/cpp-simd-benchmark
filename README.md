@@ -22,7 +22,7 @@ We compare them on speedup, instruction count and memory bandwidth, sweeping the
 | ชัยอนันต์ นวลกำแหง | [@forza2006](https://github.com/forza2006) | Research and data collection | `docs/research/`, `data/`, `results/` |
 | ภูเมธ ธนธราวราดล | [@ryuji11120-netizen](https://github.com/ryuji11120-netizen) | Tests, data analysis and report | `tests/`, `analysis/`, `docs/report/` |
 
-The proposal and slides are shared work. This table is the only place that records who is responsible for which folder.
+The proposal and slides are shared work. [`.github/CODEOWNERS`](.github/CODEOWNERS) mirrors this table so that GitHub asks the right person for a review; change both together.
 
 ## Repository layout
 
@@ -49,6 +49,8 @@ The proposal and slides are shared work. This table is the only place that recor
 | Compiler | GCC 15.2 (`g++-15`), C++23 |
 | Build | CMake |
 
+Every number in the report is measured on this machine, so that variants differ only in their code. Other computers are for building and testing: their caches and memory differ, and GitHub Actions runners share their CPU with other jobs.
+
 Every run also records its own compiler, CPU and kernel version; see [`scripts/`](scripts/).
 
 ## Build and run (planned)
@@ -56,15 +58,31 @@ Every run also records its own compiler, CPU and kernel version; see [`scripts/`
 ```bash
 cmake -B build
 cmake --build build
-ctest --test-dir build                            # correctness tests, no lock needed
-scripts/with-bench-lock.sh scripts/run_bench.sh   # measurements on the shared bench host
+ctest --test-dir build   # correctness tests, on any x86-64 machine with AVX2 + FMA
+scripts/run_bench.sh     # measurements, on the benchmark host
 ```
 
-Measurements on the shared host take a lock so that only one person measures at a time. [`docs/remote-benchmark.md`](docs/remote-benchmark.md) explains how members run benchmarks on the shared host over SSH.
+### On Windows
+
+Use WSL2 with Ubuntu 26.04, which ships the same GCC 15.2 as the benchmark host.
+
+1. In PowerShell, run `wsl --install Ubuntu-26.04`. If the name is rejected, `wsl --list --online` shows the available ones.
+2. In Ubuntu, install the tools: `sudo apt update && sudo apt install git g++ cmake`.
+3. Check the CPU: `grep -owE 'avx2|fma' /proc/cpuinfo | sort -u` must print both `avx2` and `fma`.
+4. Clone into the Linux home folder (`~`). Builds under `/mnt/c` are much slower.
+
+Instruction counts come from the benchmark host, because `perf` hardware counters are usually missing in WSL2.
 
 ## Workflow
 
 `main` changes only through pull requests.
+
+Before your first commit on a computer, set your name and the email linked to your GitHub account. GitHub credits a commit to you only when the email matches:
+
+```bash
+git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+```
 
 1. **Branch** from an up-to-date `main`. Name it `<area>/<short-name>`, for example `kernel/dot-avx2`, `build/cmake` or `docs/proposal`:
    ```bash

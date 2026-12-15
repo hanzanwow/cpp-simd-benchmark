@@ -7,7 +7,6 @@ This folder holds the scripts that run experiments: the size sweep, the `perf` c
 | `run_bench.sh` (planned) | Sweeps every kernel, variant and size; pins to one core with `taskset`; writes `results/<run>/bench.csv` |
 | `run_perf.sh` (planned) | Runs `perf stat -e instructions:u,cycles:u` per configuration; writes `results/<run>/perf.csv` |
 | `sysinfo.sh` (planned) | Records compiler, CPU and kernel version into `results/<run>/sysinfo.txt` |
-| [`with-bench-lock.sh`](with-bench-lock.sh) | Holds the shared bench-host lock while a command runs; see [`docs/remote-benchmark.md`](../docs/remote-benchmark.md) |
 
 ## Sizes
 
@@ -20,13 +19,17 @@ The sweep crosses every cache level of the benchmark host:
 | L3 | 16 MB shared | 8 MB |
 | DRAM | | 64 MB, 256 MB |
 
-## Running on the shared host
+## Running on the benchmark host
 
 ```bash
-cmake --build build                               # build outside the lock
-scripts/with-bench-lock.sh scripts/run_bench.sh   # measure inside the lock
+cmake --build build
+scripts/run_bench.sh
 ```
 
-- Only measurements take the lock. Builds and tests run without it, and GitHub Actions has no lock file.
-- `perf` counts user space only (`:u` events), because the host sets `kernel.perf_event_paranoid=2`.
+- Plug the laptop in and close heavy programs first. A build or a browser running alongside competes for CPU and memory bandwidth and skews the result.
+- `perf` counts user space only (`:u` events). Ubuntu blocks it for normal users by default (`kernel.perf_event_paranoid=4`); allow it once with:
+  ```bash
+  echo 'kernel.perf_event_paranoid = 2' | sudo tee /etc/sysctl.d/60-perf.conf
+  sudo sysctl -p /etc/sysctl.d/60-perf.conf
+  ```
 - The runner measures one configuration per process (see [`../src/README.md`](../src/README.md)), so these scripts do the looping.
