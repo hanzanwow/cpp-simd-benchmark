@@ -17,6 +17,6 @@ One process measures one configuration:
 simdbench --kernel dot --variant avx2 --bytes 33554432 --reps 200
 ```
 
-It prints one CSV row to stdout; the columns are listed in [`results/README.md`](../results/README.md).
+It runs the kernel once untimed as a warm-up, then times `--reps` calls. It prints one CSV row to stdout; the columns are listed in [`results/README.md`](../results/README.md).
 
 `perf stat` counts the whole process, so a process that measured several configurations would mix their counts together. Loops over sizes and variants belong in [`scripts/`](../scripts/).

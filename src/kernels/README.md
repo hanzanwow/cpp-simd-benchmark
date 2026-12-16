@@ -6,7 +6,7 @@ This folder holds the three kernels. Each kernel has its own folder.
 |---|---|---|
 | [`dot/`](dot/) | Dot product of two vectors | `float32` |
 | [`grayscale/`](grayscale/) | RGB to grayscale, BT.601 weights (0.299, 0.587, 0.114) | `uint8` RGB in, `uint8` out |
-| [`blur/`](blur/) | 3×3 box blur | `uint8` RGB |
+| [`blur/`](blur/) | 3×3 box blur | `uint8` grayscale (one channel) |
 
 ## Files in a kernel folder
 

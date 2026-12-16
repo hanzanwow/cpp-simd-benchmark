@@ -26,7 +26,7 @@ cmake --build build
 scripts/run_bench.sh
 ```
 
-- Plug the laptop in and close heavy programs first. A build or a browser running alongside competes for CPU and memory bandwidth and skews the result.
+- Plug the laptop in, set the power profile to performance and close heavy programs first. A build or a browser running alongside competes for CPU and memory bandwidth and skews the result.
 - `perf` counts user space only (`:u` events). Ubuntu blocks it for normal users by default (`kernel.perf_event_paranoid=4`); allow it once with:
   ```bash
   echo 'kernel.perf_event_paranoid = 2' | sudo tee /etc/sysctl.d/60-perf.conf

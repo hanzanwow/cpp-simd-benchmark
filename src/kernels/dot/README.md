@@ -11,7 +11,7 @@ This folder holds the **Dot Product** kernel, the sum of `a[i] * b[i]` over two 
 
 Questions to explore in the report:
 
-- Why does strict floating-point math stop GCC from vectorizing this reduction, and what does `-ffast-math` change?
+- GCC reports this loop as vectorized, yet under strict floating-point math it multiplies eight elements at once and still adds them one by one. Why, and what does `-ffast-math` change?
 - How much of the speedup comes from SIMD width, and how much from breaking the dependency chain on a single accumulator? `dot_acc4.cpp` separates the two.
 - Two loads per multiply-add: at which data size does memory bandwidth become the limit?
 

@@ -32,7 +32,7 @@ The proposal and slides are shared work. [`.github/CODEOWNERS`](.github/CODEOWNE
 | [`src/common/`](src/common/) | Shared helpers: timer, aligned buffers, input generator, CSV output |
 | [`src/kernels/`](src/kernels/) | The three kernels, one folder each, plus the variant build rules |
 | [`src/probe/`](src/probe/) | Memory-bandwidth probe, the ceiling for the roofline plot |
-| [`tests/`](tests/) | Correctness tests: every variant checked against the scalar result |
+| [`tests/`](tests/) | Correctness tests for every variant |
 | [`scripts/`](scripts/) | Run the benchmark sweep, collect `perf` counters, record system info |
 | [`data/`](data/) | How inputs are generated, and small sample images for the demo |
 | [`results/`](results/) | Measured results, one folder per run |
