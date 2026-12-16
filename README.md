@@ -12,7 +12,7 @@ We implement three kernels, **Dot Product**, **Grayscale** and **Image Blur**, i
 
 We compare them on speedup, instruction count and memory bandwidth, sweeping the data size from L1 cache out to DRAM.
 
-> **Status:** week 1, folder structure only. Each folder's `README.md` says what will go there.
+> **Status:** folder structure only, no code yet. Each folder's `README.md` says what will go there.
 
 ## Team
 
@@ -102,8 +102,8 @@ git config --global user.email "you@example.com"
 | Date | Milestone |
 |---|---|
 | 15 Dec 2026 | Proposal |
-| 22 and 29 Dec 2026 | Progress checks, with first baseline results |
-| 5 Jan 2027 | Final code, README and report |
+| 22 and 29 Dec 2026 | Progress checks: a working prototype, the first baseline results and the plan for collecting comparison data |
+| 5 Jan 2027 | Final code, README, data, analysis scripts and report (PDF) |
 | 12, 19 or 26 Jan 2027 | Presentation |
 
 ## License
