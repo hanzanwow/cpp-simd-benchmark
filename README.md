@@ -101,7 +101,7 @@ git config --global user.email "you@example.com"
 
 | Date | Milestone |
 |---|---|
-| 15 Dec 2026 | Proposal |
+| 15 Dec 2026 | Proposal (not collected yet; submit when the instructor asks) |
 | 22 and 29 Dec 2026 | Progress checks: a working prototype, the first baseline results and the plan for collecting comparison data |
 | 5 Jan 2027 | Final code, README, data, analysis scripts and report (PDF) |
 | 12, 19 or 26 Jan 2027 | Presentation |
