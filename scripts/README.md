@@ -4,7 +4,7 @@ This folder holds the scripts that run experiments: the size sweep, the `perf` c
 
 | File | Purpose |
 |---|---|
-| `run_bench.sh` (planned) | Sweeps every kernel, variant and size; pins to one core with `taskset`; writes `results/<run>/bench.csv` |
+| `run_bench.sh` (planned) | Sweeps every kernel, variant and size, at least 10 runs each; pins to one core with `taskset`; writes `results/<run>/bench.csv` |
 | `run_perf.sh` (planned) | Runs `perf stat -e instructions:u,cycles:u` per configuration; writes `results/<run>/perf.csv` |
 | `sysinfo.sh` (planned) | Records compiler, CPU and kernel version into `results/<run>/sysinfo.txt` |
 
@@ -26,7 +26,7 @@ cmake --build build
 scripts/run_bench.sh
 ```
 
-- Plug the laptop in and close heavy programs first. A build or a browser running alongside competes for CPU and memory bandwidth and skews the result.
+- Plug the laptop in, set the power profile to performance and close heavy programs first. A build or a browser running alongside competes for CPU and memory bandwidth and skews the result.
 - `perf` counts user space only (`:u` events). Ubuntu blocks it for normal users by default (`kernel.perf_event_paranoid=4`); allow it once with:
   ```bash
   echo 'kernel.perf_event_paranoid = 2' | sudo tee /etc/sysctl.d/60-perf.conf

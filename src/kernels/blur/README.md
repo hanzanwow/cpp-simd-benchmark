@@ -1,6 +1,6 @@
 # src/kernels/blur/
 
-This folder holds the **Image Blur** kernel in all variants: a 3×3 box blur, where each output pixel is the average of its 3×3 neighbourhood.
+This folder holds the **Image Blur** kernel in all variants: a 3×3 box blur on an 8-bit grayscale image, where each output pixel is the average of its 3×3 neighbourhood.
 
 | File (planned) | Purpose |
 |---|---|

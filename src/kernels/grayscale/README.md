@@ -8,6 +8,8 @@ This folder holds the **Grayscale** kernel in all variants. It converts an RGB i
 | `grayscale_plain.cpp` | Plain C++, built as `scalar` and `autovec` |
 | `grayscale_avx2.cpp` | AVX2 intrinsics |
 
+Tolerance: a variant may differ from the scalar output by at most 1 per pixel, because the variants may round differently.
+
 Questions to explore in the report:
 
 - The pixels are stored interleaved (`RGBRGB...`). How do you get the R, G and B values into separate SIMD lanes, and what does that cost?

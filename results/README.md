@@ -12,5 +12,7 @@ results/<YYYY-MM-DD>_<host>/
 
 `bench.csv` columns (proposed): `kernel, variant, bytes, reps, seconds, ns_per_element, gb_per_s, checksum`.
 
+Each configuration is run at least 10 times and gets one row per run. The analysis reports the median and the standard deviation, never a single run.
+
 - Commit the runs that the report uses.
 - Put trial runs in `results/scratch/`; git ignores it.

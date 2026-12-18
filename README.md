@@ -12,7 +12,7 @@ We implement three kernels, **Dot Product**, **Grayscale** and **Image Blur**, i
 
 We compare them on speedup, instruction count and memory bandwidth, sweeping the data size from L1 cache out to DRAM.
 
-> **Status:** week 1, folder structure only. Each folder's `README.md` says what will go there.
+> **Status:** folder structure only, no code yet. Each folder's `README.md` says what will go there.
 
 ## Team
 
@@ -32,7 +32,7 @@ The proposal and slides are shared work. [`.github/CODEOWNERS`](.github/CODEOWNE
 | [`src/common/`](src/common/) | Shared helpers: timer, aligned buffers, input generator, CSV output |
 | [`src/kernels/`](src/kernels/) | The three kernels, one folder each, plus the variant build rules |
 | [`src/probe/`](src/probe/) | Memory-bandwidth probe, the ceiling for the roofline plot |
-| [`tests/`](tests/) | Correctness tests: every variant checked against the scalar result |
+| [`tests/`](tests/) | Correctness tests for every variant |
 | [`scripts/`](scripts/) | Run the benchmark sweep, collect `perf` counters, record system info |
 | [`data/`](data/) | How inputs are generated, and small sample images for the demo |
 | [`results/`](results/) | Measured results, one folder per run |
@@ -102,8 +102,8 @@ git config --global user.email "you@example.com"
 | Date | Milestone |
 |---|---|
 | 15 Dec 2026 | Proposal |
-| 22 and 29 Dec 2026 | Progress checks, with first baseline results |
-| 5 Jan 2027 | Final code, README and report |
+| 22 and 29 Dec 2026 | Progress checks: a working prototype, the first baseline results and the plan for collecting comparison data |
+| 5 Jan 2027 | Final code, README, data, analysis scripts and report (PDF) |
 | 12, 19 or 26 Jan 2027 | Presentation |
 
 ## License
