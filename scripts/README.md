@@ -31,7 +31,7 @@ scripts/run_bench.sh
   ```bash
   sudo cpupower frequency-set -g performance
   ```
-  On AC power, TLP already sets the platform profile to `performance` and leaves boost on, but it keeps the governor at `powersave` with the energy-performance preference at `balance_performance`. TLP restores its own values when the laptop is unplugged or rebooted, so set the governor again each time.
+  On AC power, TLP already sets the platform profile to `performance`, leaves boost on and sets the energy-performance preference to `balance_performance`. TLP does not set the governor, so it stays at the kernel default, `powersave`. A reboot brings `powersave` back, and plugging in or unplugging makes TLP apply its settings again, so set the governor before each session.
 - `sysinfo.sh` records what was actually in effect, from `/sys/firmware/acpi/platform_profile` and, under `/sys/devices/system/cpu/`, `cpu*/cpufreq/scaling_governor`, `cpu*/cpufreq/energy_performance_preference` and `cpufreq/boost`.
 - `perf` counts user space only (`:u` events). Ubuntu blocks it for normal users by default (`kernel.perf_event_paranoid=4`); allow it once with:
   ```bash
