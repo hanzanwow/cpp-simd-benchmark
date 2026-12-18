@@ -1,6 +1,6 @@
 # src/probe/
 
-This folder holds the memory-bandwidth probe. It measures the read bandwidth a single core reaches at each data size (L1, L2, L3, DRAM). That bandwidth is the ceiling the kernels are compared against in the roofline plot.
+This folder holds the memory-bandwidth probe. It measures the read bandwidth a single core reaches at each data size (L1, L2, L3, DRAM). That bandwidth is the ceiling drawn on the GB/s-against-size plot. It is not a roofline: a roofline puts arithmetic intensity (operations per byte) on the x-axis. Grayscale and blur also write their output, and a read-only probe does not measure writes.
 
 | File (planned) | Purpose |
 |---|---|

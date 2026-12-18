@@ -31,7 +31,7 @@ The proposal and slides are shared work. [`.github/CODEOWNERS`](.github/CODEOWNE
 | [`src/`](src/) | C++ sources: the benchmark runner and everything it links |
 | [`src/common/`](src/common/) | Shared helpers: timer, aligned buffers, input generator, CSV output |
 | [`src/kernels/`](src/kernels/) | The three kernels, one folder each, plus the variant build rules |
-| [`src/probe/`](src/probe/) | Memory-bandwidth probe, the ceiling for the roofline plot |
+| [`src/probe/`](src/probe/) | Memory-bandwidth probe, the ceiling on the GB/s plot |
 | [`tests/`](tests/) | Correctness tests for every variant |
 | [`scripts/`](scripts/) | Run the benchmark sweep, collect `perf` counters, record system info |
 | [`data/`](data/) | How inputs are generated, and small sample images for the demo |
@@ -67,11 +67,11 @@ scripts/run_bench.sh     # measurements, on the benchmark host
 Use WSL2 with Ubuntu 26.04, which ships the same GCC 15.2 as the benchmark host.
 
 1. In PowerShell, run `wsl --install Ubuntu-26.04`. If the name is rejected, `wsl --list --online` shows the available ones.
-2. In Ubuntu, install the tools: `sudo apt update && sudo apt install git g++ cmake`.
+2. In Ubuntu, install the tools: `sudo apt update && sudo apt install git g++ cmake python3-venv`. Ubuntu ships `venv` separately from Python, and the plot scripts need it.
 3. Check the CPU: `grep -owE 'avx2|fma' /proc/cpuinfo | sort -u` must print both `avx2` and `fma`.
 4. Clone into the Linux home folder (`~`). Builds under `/mnt/c` are much slower.
 
-Instruction counts come from the benchmark host, because `perf` hardware counters are usually missing in WSL2.
+Instruction counts come from the benchmark host, like the timings. WSL2 on x86-64 turns on hardware performance counters by default (`wsl2.hardwarePerformanceCounters`), but this repository has not tested `perf` there.
 
 ## Workflow
 
@@ -93,7 +93,7 @@ git config --global user.email "you@example.com"
    ```bash
    git push -u origin kernel/dot-avx2
    ```
-3. **Open a pull request** into `main`. Claude reviews it automatically ([`claude-code-review.yml`](.github/workflows/claude-code-review.yml)). Mention `@claude` in a comment to ask it something.
+3. **Open a pull request** into `main`. Claude reviews it automatically ([`claude-code-review.yml`](.github/workflows/claude-code-review.yml)). Mentioning `@claude` in a comment does not work on an open pull request yet: the action rejects this repository's SHA-256 commit IDs with "Unexpected head SHA" ([anthropics/claude-code-action#2145](https://github.com/anthropics/claude-code-action/issues/2145)).
 4. **Review.** A teammate reads the PR and comments. Answer each comment with a new commit on the same branch, and the PR updates itself.
 5. **Merge** with **Create a merge commit** or **Rebase and merge**. Avoid squash: it folds everyone's commits into one, and grading counts each member's commits. Delete the branch after merging.
 
