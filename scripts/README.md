@@ -6,7 +6,7 @@ This folder holds the scripts that run experiments: the size sweep, the `perf` c
 |---|---|
 | `run_bench.sh` (planned) | Sweeps every kernel, variant and size, at least 10 runs each; pins to one core with `taskset`; writes `results/<run>/bench.csv` |
 | `run_perf.sh` (planned) | Runs `perf stat -e instructions:u,cycles:u` per configuration; writes `results/<run>/perf.csv` |
-| `sysinfo.sh` (planned) | Records compiler, CPU and kernel version into `results/<run>/sysinfo.txt` |
+| `sysinfo.sh` (planned) | Records compiler, CPU, kernel version, git commit (`git rev-parse HEAD`) and the power settings below into `results/<run>/sysinfo.txt` |
 
 ## Sizes
 
@@ -26,7 +26,13 @@ cmake --build build
 scripts/run_bench.sh
 ```
 
-- Plug the laptop in, set the power profile to performance and close heavy programs first. A build or a browser running alongside competes for CPU and memory bandwidth and skews the result.
+- Plug the laptop in and close heavy programs first. A build or a browser running alongside competes for CPU and memory bandwidth and skews the result.
+- Set the CPU governor to `performance` before each session:
+  ```bash
+  sudo cpupower frequency-set -g performance
+  ```
+  On AC power, TLP already sets the platform profile to `performance`, leaves boost on and sets the energy-performance preference to `balance_performance`. TLP does not set the governor, so it stays at the kernel default, `powersave`. A reboot brings `powersave` back, and plugging in or unplugging makes TLP apply its settings again, so set the governor before each session.
+- `sysinfo.sh` records what was actually in effect, from `/sys/firmware/acpi/platform_profile` and, under `/sys/devices/system/cpu/`, `cpu*/cpufreq/scaling_governor`, `cpu*/cpufreq/energy_performance_preference` and `cpufreq/boost`.
 - `perf` counts user space only (`:u` events). Ubuntu blocks it for normal users by default (`kernel.perf_event_paranoid=4`); allow it once with:
   ```bash
   echo 'kernel.perf_event_paranoid = 2' | sudo tee /etc/sysctl.d/60-perf.conf

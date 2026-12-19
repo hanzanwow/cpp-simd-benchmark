@@ -35,7 +35,7 @@ The build passes the namespace as `-DVARIANT_NS=<namespace>`. A `<k>_plain.cpp` 
 
 Why these rules:
 
-- **One source for scalar and auto.** The two variants then differ only in compiler flags, so the comparison measures what the compiler's vectorizer adds.
+- **One source for scalar and auto.** The two variants then differ only in compiler flags. Those flags do more than switch on the vectorizer: `-mavx2 -mfma` also let GCC fuse `a * b + c` into an FMA and use three-operand AVX instructions in loops it does not vectorize. In a quick test, the float grayscale loop built with `-mavx2 -mfma` but without vectorization ran 1.18× faster than plain scalar (1.43 → 1.21 ns per pixel) and rounded a few pixels differently. Auto versus scalar therefore measures the vectorizer plus AVX2/FMA code generation; read the disassembly before crediting all of it to SIMD.
 - **`-fno-tree-vectorize` on scalar.** GCC already vectorizes loops at `-O2` and `-O3`. Without this flag the "scalar" baseline is secretly SIMD.
 - **`-mavx2 -mfma` on intrinsics.** Without them GCC rejects AVX2 intrinsics with "target specific option mismatch".
 
