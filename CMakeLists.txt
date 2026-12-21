@@ -49,7 +49,7 @@ function(simdbench_add_variant kernel ns source)
   if (NOT EXISTS "${source}" )
     return()
   endif()
- 
+
   # Step 2. Name the target <kernel>_<ns>, for example dot_scalar.
   set(target "${kernel}_${ns}")
 

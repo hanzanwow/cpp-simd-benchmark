@@ -58,8 +58,8 @@ Every run also records its own compiler, CPU and kernel version; see [`scripts/`
 ```bash
 cmake -B build
 cmake --build build
-ctest --test-dir build   # correctness tests, on any x86-64 machine with AVX2 + FMA
-scripts/run_bench.sh     # measurements, on the benchmark host (planned)
+ctest --test-dir build --output-on-failure   # correctness tests, on any x86-64 machine with AVX2 + FMA
+scripts/run_bench.sh                         # measurements, on the benchmark host (planned)
 ```
 
 The build needs GCC 15. If `c++` on your machine is another compiler, configure with `cmake -B build -DCMAKE_CXX_COMPILER=g++-15`. A source file added later, for example after `git pull`, is picked up by the next `cmake --build`.
