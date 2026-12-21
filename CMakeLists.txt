@@ -45,9 +45,34 @@ target_compile_options(common INTERFACE ${SIMDBENCH_COMMON_FLAGS})
 # Keep the flags PRIVATE to <kernel>_<ns>. With -ffast-math on a link line, GCC
 # links crtfastmath.o, which changes floating-point behaviour for the whole program.
 function(simdbench_add_variant kernel ns source)
-  # TODO(hanzanwow): write the body, about 8 lines. Look up:
-  #   OBJECT libraries, $<TARGET_OBJECTS:...> in target_link_libraries (CMake 3.21+),
-  #   PRIVATE vs INTERFACE, string(TOUPPER ...), ARGN.
+  # Step 1. Skip this variant when its source file does not exist yet.
+  if (NOT EXISTS "${source}" )
+    return()
+  endif()
+ 
+  # Step 2. Name the target <kernel>_<ns>, for example dot_scalar.
+  set(target "${kernel}_${ns}")
+
+  # Step 3. Make an OBJECT library: it compiles <source> to .o files and links nothing.
+  add_library(${target} OBJECT "${source}" )
+
+  # Step 4. Give it the common flags plus the extra flags. ARGN holds every
+  #   argument after the third one, for example "-mavx2;-mfma".
+  target_compile_options(${target} PRIVATE ${SIMDBENCH_COMMON_FLAGS} ${ARGN})
+
+  # Step 5. Tell the code which namespace to use: -DVARIANT_NS=<ns>.
+  target_compile_definitions(${target} PRIVATE VARIANT_NS=${ns})
+
+  # Step 6. Let the source write #include "kernels/dot/dot.hpp": add src/.
+  target_include_directories(${target} PRIVATE ${PROJECT_SOURCE_DIR}/src)
+
+  # Step 7. Pass the .o files on to every target that links kernel_<kernel>.
+  target_link_libraries(kernel_${kernel} INTERFACE $<TARGET_OBJECTS:${target}>)
+
+  # Step 8. Make the define name in upper case, for example SIMDBENCH_HAS_DOT_SCALAR,
+  #   and pass it on to kernel_<kernel> the same way.
+  string(TOUPPER "SIMDBENCH_HAS_${kernel}_${ns}" has_define)
+  target_compile_definitions(kernel_${kernel} INTERFACE ${has_define}=1)
 endfunction()
 
 set(SIMDBENCH_KERNELS dot grayscale blur)
