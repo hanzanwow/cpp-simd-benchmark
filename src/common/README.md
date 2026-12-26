@@ -2,7 +2,7 @@
 
 This folder holds helpers shared by the benchmark runner and the tests.
 
-| File (planned) | Purpose |
+| File | Purpose |
 |---|---|
 | `timer.hpp` | Wall-clock timing with `std::chrono::steady_clock` |
 | `aligned_buffer.hpp` | 32-byte aligned allocation, so AVX2 loads start on a boundary |
