@@ -12,7 +12,7 @@ We implement three kernels, **Dot Product**, **Grayscale** and **Image Blur**, i
 
 We compare them on speedup, instruction count and memory bandwidth, sweeping the data size from L1 cache out to DRAM.
 
-> **Status:** folder structure only, no code yet. Each folder's `README.md` says what will go there.
+> **Status:** the CMake build is in place; the kernels, runner and tests are not written yet. Each folder's `README.md` says what will go there.
 
 ## Team
 
@@ -53,14 +53,16 @@ Every number in the report is measured on this machine, so that variants differ 
 
 Every run also records its own compiler, CPU and kernel version; see [`scripts/`](scripts/).
 
-## Build and run (planned)
+## Build and run
 
 ```bash
 cmake -B build
 cmake --build build
-ctest --test-dir build   # correctness tests, on any x86-64 machine with AVX2 + FMA
-scripts/run_bench.sh     # measurements, on the benchmark host
+ctest --test-dir build --output-on-failure   # correctness tests, on any x86-64 machine with AVX2 + FMA
+scripts/run_bench.sh                         # measurements, on the benchmark host (planned)
 ```
+
+The build needs GCC 15. If `c++` on your machine is another compiler, configure with `cmake -B build -DCMAKE_CXX_COMPILER=g++-15`. A source file added later, for example after `git pull`, is picked up by the next `cmake --build`.
 
 ### On Windows
 

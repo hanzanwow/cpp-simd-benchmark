@@ -33,6 +33,8 @@ The build picks the flags from the file name. Every kernel source gets the commo
 
 The build passes the namespace as `-DVARIANT_NS=<namespace>`. A `<k>_plain.cpp` wraps its code in `namespace VARIANT_NS { ... }`, so compiling it twice gives two separate functions. (`auto` is a C++ keyword, hence `autovec`.)
 
+The build adds a variant only once its source file exists, so a kernel can be written one file at a time; the next `cmake --build` picks up a new file. Each variant is its own target, `<k>_<namespace>` (for example `dot_scalar`), and gives the runner and the tests the define `SIMDBENCH_HAS_<K>_<NAMESPACE>` (for example `SIMDBENCH_HAS_DOT_AVX2`), so they can skip a variant that does not exist yet with `#ifdef`. The rules live in `simdbench_add_variant()` and the variant table below it, in [`CMakeLists.txt`](../../CMakeLists.txt).
+
 Why these rules:
 
 - **One source for scalar and auto.** The two variants then differ only in compiler flags. Those flags do more than switch on the vectorizer: `-mavx2 -mfma` also let GCC fuse `a * b + c` into an FMA and use three-operand AVX instructions in loops it does not vectorize. In a quick test, the float grayscale loop built with `-mavx2 -mfma` but without vectorization ran 1.18× faster than plain scalar (1.43 → 1.21 ns per pixel) and rounded a few pixels differently. Auto versus scalar therefore measures the vectorizer plus AVX2/FMA code generation; read the disassembly before crediting all of it to SIMD.
