@@ -4,9 +4,9 @@ This folder holds the scripts that run experiments: the size sweep, the `perf` c
 
 | File | Purpose |
 |---|---|
-| `run_bench.sh` (planned) | Sweeps every kernel, variant and size, at least 10 runs each; pins to one core with `taskset`; writes `results/<run>/bench.csv` |
+| `run_bench.sh` | Sweeps every kernel, variant and size, at least 10 runs each; pins to one core with `taskset`; writes `results/<run>/bench.csv` |
 | `run_perf.sh` (planned) | Runs `perf stat -e instructions:u,cycles:u` per configuration; writes `results/<run>/perf.csv` |
-| `sysinfo.sh` (planned) | Records compiler, CPU, kernel version, git commit (`git rev-parse HEAD`) and the power settings below into `results/<run>/sysinfo.txt` |
+| `sysinfo.sh` | Records compiler, CPU, kernel version, git commit (`git rev-parse HEAD`) and the power settings below into `results/<run>/sysinfo.txt` |
 
 ## Sizes
 
