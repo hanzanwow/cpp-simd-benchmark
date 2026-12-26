@@ -4,7 +4,7 @@ This folder holds the **Dot Product** kernel, the sum of `a[i] * b[i]` over two 
 
 | File (planned) | Purpose |
 |---|---|
-| `dot.hpp` | Declares every variant |
+| `dot.hpp` | Declares every variant (written: `float dot(const float* a, const float* b, std::size_t n)`) |
 | `dot_plain.cpp` | Plain C++, built as `scalar` and `autovec` |
 | `dot_avx2.cpp` | AVX2 + FMA intrinsics |
 | `dot_acc4.cpp` (optional) | Scalar with four accumulators |
