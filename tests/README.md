@@ -4,7 +4,7 @@ This folder holds the correctness tests. Every variant of every kernel is checke
 
 | File (planned) | Purpose |
 |---|---|
-| `test_dot.cpp` | Dot product variants |
+| `test_dot.cpp` | Dot product variants (written; fails until `dot_plain.cpp` exists) |
 | `test_grayscale.cpp` | Grayscale variants |
 | `test_blur.cpp` | Blur variants |
 
