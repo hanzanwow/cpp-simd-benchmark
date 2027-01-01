@@ -5,7 +5,7 @@ This folder holds the scripts that run experiments: the size sweep, the `perf` c
 | File | Purpose |
 |---|---|
 | `run_bench.sh` | Sweeps every kernel, variant and size, at least 10 runs each; pins to one core with `taskset`; writes `results/<run>/bench.csv` |
-| `run_perf.sh` (planned) | Runs `perf stat -e instructions:u,cycles:u` per configuration; writes `results/<run>/perf.csv` |
+| `run_perf.sh` | Runs `perf stat -e instructions:u,cycles:u` per configuration, with R and 2R reps so the analysis can subtract the setup; writes `results/<run>/perf.csv` |
 | `sysinfo.sh` | Records compiler, CPU, kernel version, git commit (`git rev-parse HEAD`) and the power settings below into `results/<run>/sysinfo.txt` |
 
 ## Sizes
@@ -24,6 +24,7 @@ The sweep crosses every cache level of the benchmark host:
 ```bash
 cmake --build build
 scripts/run_bench.sh
+scripts/run_perf.sh     # same results folder when run on the same day
 ```
 
 - Plug the laptop in and close heavy programs first. A build or a browser running alongside competes for CPU and memory bandwidth and skews the result.
